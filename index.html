@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AG Marketing — ChatGPT Advertising, Managed</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
+
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: #09090F;
+  color: #EFEFEB;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+a { text-decoration: none; }
+
+/* NAV */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 99;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 18px 60px;
+  background: rgba(9,9,15,0.92);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+}
+
+.logo { font-size: 18px; font-weight: 700; color: #EFEFEB; letter-spacing: -0.02em; }
+.logo em { font-style: normal; color: #6366F1; }
+.logo sup { font-size: 10px; font-weight: 600; color: #4B4B5E; vertical-align: super; letter-spacing: 0.06em; margin-left: 1px; }
+
+.nav-btn {
+  background: #4F46E5; color: #fff;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px; font-weight: 600;
+  padding: 10px 22px; border-radius: 8px; border: none;
+  cursor: pointer; transition: background 0.2s, transform 0.15s;
+}
+.nav-btn:hover { background: #6366F1; transform: translateY(-1px); }
+
+/* HERO */
+.hero {
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  text-align: center;
+  min-height: 100vh;
+  padding: 120px 60px 80px;
+  position: relative; overflow: hidden;
+}
+
+.hero-glow {
+  position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+  width: 800px; height: 600px;
+  background: radial-gradient(ellipse at 50% 30%, rgba(79,70,229,0.15) 0%, transparent 65%);
+  pointer-events: none;
+}
+
+.pill {
+  display: inline-flex; align-items: center; gap: 7px;
+  background: rgba(99,102,241,0.1);
+  border: 1px solid rgba(99,102,241,0.25);
+  color: #818CF8; font-size: 12px; font-weight: 600;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  padding: 6px 14px; border-radius: 100px;
+  margin-bottom: 36px;
+  opacity: 0; animation: fadeUp 0.5s 0.1s forwards;
+}
+
+.pill-dot {
+  width: 5px; height: 5px; border-radius: 50%;
+  background: #818CF8; flex-shrink: 0;
+  animation: blink 2s infinite;
+}
+
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.hero h1 {
+  font-size: clamp(30px, 4.2vw, 52px);
+  font-weight: 700; line-height: 1.1;
+  letter-spacing: -0.03em;
+  max-width: 680px;
+  margin-bottom: 22px;
+  opacity: 0; animation: fadeUp 0.6s 0.22s forwards;
+}
+
+.hero h1 span { color: #818CF8; }
+
+.hero-sub {
+  font-size: 17px; font-weight: 400; line-height: 1.65;
+  color: rgba(239,239,235,0.55);
+  max-width: 440px; margin-bottom: 40px;
+  opacity: 0; animation: fadeUp 0.6s 0.36s forwards;
+}
+
+.hero-btns {
+  display: flex; align-items: center; gap: 14px;
+  flex-wrap: wrap; justify-content: center;
+  opacity: 0; animation: fadeUp 0.6s 0.48s forwards;
+}
+
+.btn-main {
+  background: #4F46E5; color: #fff;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 15px; font-weight: 600;
+  padding: 13px 26px; border-radius: 8px; border: none;
+  cursor: pointer; transition: background 0.2s, transform 0.15s;
+  display: inline-block;
+}
+.btn-main:hover { background: #6366F1; transform: translateY(-1px); }
+
+.btn-link { font-size: 14px; color: rgba(239,239,235,0.4); transition: color 0.2s; }
+.btn-link:hover { color: #EFEFEB; }
+
+.stats {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 10px; overflow: hidden;
+  margin-top: 72px; width: 100%; max-width: 680px;
+  opacity: 0; animation: fadeUp 0.6s 0.62s forwards;
+}
+
+.stat {
+  padding: 22px 16px; text-align: center;
+  border-right: 1px solid rgba(255,255,255,0.08);
+}
+.stat:last-child { border-right: none; }
+.stat-n { font-size: 22px; font-weight: 700; letter-spacing: -0.03em; }
+.stat-l { font-size: 11px; font-weight: 500; color: #4B4B5E; text-transform: uppercase; letter-spacing: 0.07em; margin-top: 4px; }
+
+/* SECTIONS */
+.section { padding: 96px 60px; }
+.container { max-width: 940px; margin: 0 auto; }
+
+.label { font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #818CF8; margin-bottom: 14px; }
+.label-dark { color: #4F46E5; }
+
+h2 { font-size: clamp(24px, 3.2vw, 38px); font-weight: 700; letter-spacing: -0.03em; line-height: 1.12; margin-bottom: 16px; }
+
+.desc { font-size: 16px; font-weight: 400; line-height: 1.68; color: rgba(239,239,235,0.5); max-width: 500px; margin-bottom: 52px; }
+.desc-dark { color: rgba(9,9,15,0.5); }
+
+/* OPPORTUNITY */
+.opp-section { background: #0D0D17; }
+
+.opp-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  border: 1px solid rgba(255,255,255,0.07);
+  border-radius: 10px; overflow: hidden; gap: 1px;
+  background: rgba(255,255,255,0.07);
+}
+
+.opp-card { background: #111120; padding: 32px 28px; transition: background 0.2s; }
+.opp-card:hover { background: #141428; }
+
+.opp-num { font-size: 36px; font-weight: 700; letter-spacing: -0.04em; color: #818CF8; margin-bottom: 8px; }
+.opp-title { font-size: 14px; font-weight: 600; color: #EFEFEB; margin-bottom: 7px; }
+.opp-body { font-size: 13px; line-height: 1.65; color: #4B4B5E; }
+
+.insight {
+  margin-top: 24px; padding: 22px 26px;
+  background: rgba(99,102,241,0.06);
+  border: 1px solid rgba(99,102,241,0.18);
+  border-radius: 9px;
+}
+.insight p { font-size: 14px; line-height: 1.68; color: rgba(239,239,235,0.65); }
+.insight strong { color: #EFEFEB; font-weight: 600; }
+
+/* SERVICE */
+.svc-section { background: #F4F4F0; color: #09090F; }
+.svc-section h2 { color: #09090F; }
+
+.svc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+.svc-card {
+  background: #fff;
+  border: 1px solid rgba(9,9,15,0.08);
+  border-radius: 9px; padding: 26px 22px;
+  transition: transform 0.2s, box-shadow 0.2s;
+  position: relative; overflow: hidden;
+}
+.svc-card:hover { transform: translateY(-2px); box-shadow: 0 6px 24px rgba(0,0,0,0.07); }
+.svc-card::before {
+  content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px;
+  background: #4F46E5; transform: scaleY(0); transform-origin: bottom; transition: transform 0.25s;
+}
+.svc-card:hover::before { transform: scaleY(1); }
+.svc-card h3 { font-size: 15px; font-weight: 600; color: #09090F; margin-bottom: 8px; }
+.svc-card p { font-size: 13px; line-height: 1.65; color: rgba(9,9,15,0.5); }
+
+/* WHAT'S INCLUDED */
+.included-section { background: #09090F; }
+
+.included-box {
+  border: 1px solid rgba(255,255,255,0.07);
+  border-radius: 12px; overflow: hidden;
+  display: grid; grid-template-columns: 1fr 1fr;
+}
+
+.inc-col {
+  padding: 40px 36px;
+  border-right: 1px solid rgba(255,255,255,0.07);
+}
+.inc-col:last-child { border-right: none; }
+
+.inc-col h3 { font-size: 13px; font-weight: 700; color: #4B4B5E; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 22px; }
+
+.inc-list { list-style: none; display: flex; flex-direction: column; gap: 13px; }
+
+.inc-list li {
+  display: flex; align-items: flex-start; gap: 10px;
+  font-size: 14px; color: rgba(239,239,235,0.8); line-height: 1.5;
+}
+
+.inc-check { color: #6366F1; font-weight: 700; flex-shrink: 0; margin-top: 1px; font-size: 13px; }
+
+.inc-note {
+  margin-top: 20px; padding-top: 20px;
+  border-top: 1px solid rgba(255,255,255,0.06);
+  font-size: 12px; color: #4B4B5E; line-height: 1.6;
+}
+
+/* HOW IT WORKS */
+.how-section { background: #0D0D17; }
+
+.steps { border: 1px solid rgba(255,255,255,0.07); border-radius: 10px; overflow: hidden; }
+
+.step { display: grid; grid-template-columns: 72px 1fr; border-bottom: 1px solid rgba(255,255,255,0.07); transition: background 0.2s; }
+.step:last-child { border-bottom: none; }
+.step:hover { background: rgba(255,255,255,0.02); }
+
+.step-n { display: flex; align-items: center; justify-content: center; border-right: 1px solid rgba(255,255,255,0.07); font-size: 13px; font-weight: 700; color: #4F46E5; letter-spacing: 0.04em; }
+.step-content { padding: 26px 28px; }
+.step-tag { font-size: 10px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #818CF8; margin-bottom: 5px; }
+.step-content h3 { font-size: 16px; font-weight: 600; letter-spacing: -0.01em; margin-bottom: 7px; }
+.step-content p { font-size: 13px; line-height: 1.68; color: #4B4B5E; }
+
+/* WHY */
+.why-section { background: #09090F; }
+.why-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+
+.why-card { border: 1px solid rgba(255,255,255,0.07); border-radius: 9px; padding: 28px 24px; background: #111120; transition: border-color 0.2s; }
+.why-card:hover { border-color: rgba(99,102,241,0.3); }
+.why-idx { font-size: 11px; font-weight: 700; color: #4F46E5; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 14px; }
+.why-card h3 { font-size: 16px; font-weight: 600; letter-spacing: -0.01em; margin-bottom: 10px; }
+.why-card p { font-size: 13px; line-height: 1.68; color: #4B4B5E; }
+
+/* TESTIMONIALS — G2 style */
+.testi-section { background: #F4F4F0; color: #09090F; }
+.testi-section h2 { color: #09090F; }
+
+.testi-meta {
+  display: flex; align-items: center; gap: 16px;
+  margin-bottom: 36px;
+}
+
+.testi-aggregate {
+  display: flex; align-items: center; gap: 8px;
+}
+
+.agg-score { font-size: 28px; font-weight: 700; color: #09090F; letter-spacing: -0.03em; }
+.agg-stars { color: #FF492C; font-size: 15px; letter-spacing: 1px; }
+.agg-count { font-size: 12px; color: rgba(9,9,15,0.4); margin-top: 2px; }
+
+.testi-platform {
+  display: inline-flex; align-items: center; gap: 5px;
+  background: #fff; border: 1px solid rgba(9,9,15,0.1);
+  border-radius: 6px; padding: 6px 10px;
+  font-size: 11px; font-weight: 700; color: #FF492C;
+  letter-spacing: 0.05em;
+}
+
+.testi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+.testi-card {
+  background: #fff;
+  border: 1px solid rgba(9,9,15,0.08);
+  border-radius: 10px; padding: 24px 22px;
+  display: flex; flex-direction: column;
+}
+
+.testi-top {
+  display: flex; align-items: flex-start; justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.testi-stars { color: #FF492C; font-size: 13px; letter-spacing: 1px; }
+
+.verified-badge {
+  display: inline-flex; align-items: center; gap: 4px;
+  background: rgba(34,197,94,0.08);
+  border: 1px solid rgba(34,197,94,0.2);
+  border-radius: 4px; padding: 3px 7px;
+  font-size: 10px; font-weight: 600; color: #15803D;
+  letter-spacing: 0.04em; white-space: nowrap;
+}
+
+.verified-dot { width: 4px; height: 4px; border-radius: 50%; background: #22C55E; }
+
+.testi-title { font-size: 14px; font-weight: 700; color: #09090F; margin-bottom: 10px; line-height: 1.3; }
+
+.testi-q { font-size: 13px; line-height: 1.72; color: rgba(9,9,15,0.6); flex: 1; margin-bottom: 18px; }
+
+.testi-divider { border: none; border-top: 1px solid rgba(9,9,15,0.07); margin-bottom: 14px; }
+
+.testi-author { display: flex; align-items: center; gap: 10px; }
+
+.avatar {
+  width: 30px; height: 30px; border-radius: 50%;
+  background: linear-gradient(135deg, #4F46E5, #818CF8);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 10px; font-weight: 700; color: #fff; flex-shrink: 0;
+}
+
+.a-info { flex: 1; }
+.a-name { font-size: 12px; font-weight: 700; color: #09090F; }
+.a-role { font-size: 11px; color: rgba(9,9,15,0.4); margin-top: 1px; }
+.a-date { font-size: 11px; color: rgba(9,9,15,0.3); white-space: nowrap; }
+
+/* FINAL CTA */
+.cta-section {
+  background: #0D0D17;
+  padding: 100px 60px; position: relative; overflow: hidden;
+}
+
+.cta-glow {
+  position: absolute; top: -80px; left: 30%;
+  width: 600px; height: 500px;
+  background: radial-gradient(ellipse, rgba(79,70,229,0.13) 0%, transparent 65%);
+  pointer-events: none;
+}
+
+.cta-inner {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 64px; align-items: start;
+  position: relative; z-index: 1;
+  max-width: 940px; margin: 0 auto;
+}
+
+.avail {
+  display: inline-flex; align-items: center; gap: 7px;
+  border: 1px solid rgba(255,255,255,0.08);
+  color: #4B4B5E; font-size: 12px;
+  padding: 6px 14px; border-radius: 100px; margin-bottom: 28px;
+}
+.avail-dot { width: 6px; height: 6px; border-radius: 50%; background: #4ADE80; }
+
+.cta-left h2 { margin-bottom: 16px; }
+.cta-left p { font-size: 15px; color: #4B4B5E; line-height: 1.65; margin-bottom: 28px; }
+
+.cta-features { list-style: none; display: flex; flex-direction: column; gap: 10px; margin-bottom: 36px; }
+.cta-features li { display: flex; align-items: center; gap: 9px; font-size: 14px; color: rgba(239,239,235,0.55); }
+.cta-features li::before { content: '✓'; color: #6366F1; font-weight: 700; flex-shrink: 0; }
+
+.calendly-wrap {
+  background: #111120;
+  border: 1px solid rgba(255,255,255,0.07);
+  border-radius: 12px; overflow: hidden;
+  min-height: 480px;
+  display: flex; flex-direction: column;
+}
+
+.calendly-placeholder {
+  flex: 1; display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  padding: 40px; text-align: center; gap: 12px;
+}
+
+.cal-icon {
+  width: 48px; height: 48px; border-radius: 10px;
+  background: rgba(99,102,241,0.1);
+  border: 1px solid rgba(99,102,241,0.2);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px; margin-bottom: 4px;
+}
+
+.calendly-placeholder h3 { font-size: 15px; font-weight: 600; color: #EFEFEB; }
+.calendly-placeholder p { font-size: 13px; color: #4B4B5E; line-height: 1.6; max-width: 220px; }
+
+.cal-badge {
+  display: inline-flex; align-items: center; gap: 5px;
+  background: rgba(99,102,241,0.08);
+  border: 1px solid rgba(99,102,241,0.2);
+  border-radius: 6px; padding: 5px 11px;
+  font-size: 11px; font-weight: 600; color: #818CF8;
+  letter-spacing: 0.04em; margin-top: 6px;
+}
+
+/* FOOTER */
+footer {
+  background: #09090F; border-top: 1px solid rgba(255,255,255,0.07);
+  padding: 26px 60px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.f-links { display: flex; gap: 20px; }
+.f-links a { font-size: 13px; color: #4B4B5E; transition: color 0.2s; }
+.f-links a:hover { color: #EFEFEB; }
+.f-copy { font-size: 12px; color: #4B4B5E; }
+
+/* REVEAL */
+.reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.5s, transform 0.5s; }
+.reveal.in { opacity: 1; transform: translateY(0); }
+
+/* RESPONSIVE */
+@media (max-width: 760px) {
+  nav { padding: 16px 24px; }
+  .section { padding: 72px 24px; }
+  .hero { padding: 110px 24px 70px; }
+  .cta-section { padding: 80px 24px; }
+  .cta-inner { grid-template-columns: 1fr; gap: 40px; }
+  footer { padding: 22px 24px; flex-direction: column; gap: 12px; text-align: center; }
+  .stats { grid-template-columns: repeat(2, 1fr); }
+  .stat:nth-child(2) { border-right: none; }
+  .opp-grid, .svc-grid, .why-grid, .testi-grid, .included-box { grid-template-columns: 1fr; }
+  .inc-col { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.07); }
+  .inc-col:last-child { border-bottom: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <span class="logo">AG<em>.</em><sup>ai</sup></span>
+  <a href="https://calendly.com/wail-agmarketing/20min" target="_blank" class="nav-btn">Book a strategy call →</a>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-glow"></div>
+  <div class="pill"><span class="pill-dot"></span>Now accepting May clients</div>
+  <h1>Your customers are asking ChatGPT what to buy. <span>Are you showing up?</span></h1>
+  <p class="hero-sub">We set up and manage paid advertising inside ChatGPT for growth-stage companies. Before the channel gets crowded.</p>
+  <div class="hero-btns">
+    <a href="https://calendly.com/wail-agmarketing/20min" target="_blank" class="btn-main">Book a strategy call →</a>
+    <a href="#how" class="btn-link">See how it works ↓</a>
+  </div>
+  <div class="stats">
+    <div class="stat"><div class="stat-n">500M+</div><div class="stat-l">Monthly users</div></div>
+    <div class="stat"><div class="stat-n">$3–5</div><div class="stat-l">CPC today</div></div>
+    <div class="stat"><div class="stat-n">Feb '26</div><div class="stat-l">Channel launch</div></div>
+    <div class="stat"><div class="stat-n">5 spots</div><div class="stat-l">Available now</div></div>
+  </div>
+</div>
+
+<!-- OPPORTUNITY -->
+<div class="section opp-section">
+  <div class="container">
+    <div class="reveal">
+      <p class="label">The Opportunity</p>
+      <h2>This is the Google Ads moment. It won't last.</h2>
+      <p class="desc">ChatGPT launched advertising in February 2026. Most businesses haven't moved yet. CPMs are low, the channel is uncrowded, and the buyers using it are in an active decision-making mindset.</p>
+    </div>
+    <div class="opp-grid reveal">
+      <div class="opp-card">
+        <div class="opp-num">$25</div>
+        <div class="opp-title">CPM today</div>
+        <p class="opp-body">Down from $60 at launch. Rates will rise as more advertisers move in. The businesses that get there first lock in the best deals.</p>
+      </div>
+      <div class="opp-card">
+        <div class="opp-num">High intent</div>
+        <div class="opp-title">Purchase mindset</div>
+        <p class="opp-body">People open ChatGPT to research, compare, and make decisions. That is a fundamentally different context to a social media feed.</p>
+      </div>
+      <div class="opp-card">
+        <div class="opp-num">Zero</div>
+        <div class="opp-title">Competitors in most categories</div>
+        <p class="opp-body">The channel is wide open. Most industries have no active advertisers on ChatGPT. That changes every week.</p>
+      </div>
+      <div class="opp-card">
+        <div class="opp-num">$100B</div>
+        <div class="opp-title">OpenAI's 2030 target</div>
+        <p class="opp-body">OpenAI is building advertising into a core revenue stream. This platform is going to grow significantly over the next few years.</p>
+      </div>
+    </div>
+    <div class="insight reveal">
+      <p><strong>The comparison worth making:</strong> Businesses that got onto Google Ads in 2002 paid a few cents per click. The ones that waited until it was obvious paid dollars. ChatGPT advertising is where Google was in 2002.</p>
+    </div>
+  </div>
+</div>
+
+<!-- SERVICE -->
+<div class="section svc-section">
+  <div class="container">
+    <div class="reveal">
+      <p class="label label-dark">What We Do</p>
+      <h2>Fully managed, end to end.</h2>
+      <p class="desc desc-dark">You stay focused on running your business. We handle everything inside OpenAI's Ads Manager, from initial strategy through to weekly campaign management.</p>
+    </div>
+    <div class="svc-grid reveal">
+      <div class="svc-card">
+        <h3>Audience Strategy</h3>
+        <p>We work out exactly who you are targeting, what they are looking for inside ChatGPT, and how to get in front of them before anyone else in your category does.</p>
+      </div>
+      <div class="svc-card">
+        <h3>Ad Creative and Copy</h3>
+        <p>ChatGPT requires a completely different creative approach to Google or Meta. We write ad copy that fits the conversational context and drives clicks from the right audience.</p>
+      </div>
+      <div class="svc-card">
+        <h3>Campaign Setup</h3>
+        <p>Full Ads Manager configuration from scratch. Account structure, budgets, bidding strategy, pacing, and everything else needed before a single pound gets spent.</p>
+      </div>
+      <div class="svc-card">
+        <h3>Conversion Tracking</h3>
+        <p>Pixel setup and Conversions API integration so every lead, trial signup, or purchase gets attributed correctly. No guessing which campaigns are actually working.</p>
+      </div>
+      <div class="svc-card">
+        <h3>Bid Management</h3>
+        <p>We actively manage bids and budgets week to week based on what the performance data is showing. Nothing gets left running on autopilot.</p>
+      </div>
+      <div class="svc-card">
+        <h3>Weekly Reporting</h3>
+        <p>A clear weekly update covering what ran, what changed, and what we are testing next. Plus a standing call with your dedicated strategist whenever you want one.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- WHAT'S INCLUDED -->
+<div class="section included-section">
+  <div class="container">
+    <div class="reveal">
+      <p class="label">The Engagement</p>
+      <h2>Everything included. Nothing hidden.</h2>
+      <p class="desc">One managed service. One point of contact. No add-ons, no upsells, no minimum ad spend requirements.</p>
+    </div>
+    <div class="included-box reveal">
+      <div class="inc-col">
+        <h3>Setup and launch</h3>
+        <ul class="inc-list">
+          <li><span class="inc-check">✓</span>ICP definition and audience strategy</li>
+          <li><span class="inc-check">✓</span>Full Ads Manager account setup</li>
+          <li><span class="inc-check">✓</span>Ad creative and copywriting</li>
+          <li><span class="inc-check">✓</span>Conversions API and pixel setup</li>
+          <li><span class="inc-check">✓</span>Campaign launch within two weeks of kickoff</li>
+        </ul>
+      </div>
+      <div class="inc-col">
+        <h3>Ongoing management</h3>
+        <ul class="inc-list">
+          <li><span class="inc-check">✓</span>CPC and CPM bid management</li>
+          <li><span class="inc-check">✓</span>Weekly performance reporting</li>
+          <li><span class="inc-check">✓</span>Creative testing and iteration</li>
+          <li><span class="inc-check">✓</span>Dedicated senior strategist on your account</li>
+          <li><span class="inc-check">✓</span>Month to month. Cancel any time.</li>
+        </ul>
+        <p class="inc-note">Ad spend is billed separately and stays inside your own OpenAI account. You own the account, the data, and the campaigns.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- HOW IT WORKS -->
+<div class="section how-section" id="how">
+  <div class="container">
+    <div class="reveal">
+      <p class="label">How It Works</p>
+      <h2>Live in two weeks.</h2>
+      <p class="desc">From the first call to a live campaign in 14 days. Here is what that looks like.</p>
+    </div>
+    <div class="steps reveal">
+      <div class="step">
+        <div class="step-n">01</div>
+        <div class="step-content">
+          <div class="step-tag">Week 1</div>
+          <h3>Strategy and Onboarding</h3>
+          <p>We get to know your business, your buyers, and what success looks like. You get a channel brief and a full campaign plan before we set anything up.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-n">02</div>
+        <div class="step-content">
+          <div class="step-tag">Week 2</div>
+          <h3>Build and Launch</h3>
+          <p>We build the account, write the creative, set up tracking, and get the campaign live. You review and sign off. We handle everything else.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-n">03</div>
+        <div class="step-content">
+          <div class="step-tag">Ongoing</div>
+          <h3>Manage and Optimise</h3>
+          <p>Weekly bid adjustments, creative iteration, and performance reporting. You get a clear update every week on what is working and what we are changing.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- WHY ADGENT -->
+<div class="section why-section">
+  <div class="container">
+    <div class="reveal">
+      <p class="label">Why AG</p>
+      <h2>No outsourcing. No guesswork.</h2>
+      <p class="desc">A senior strategist runs your account from day one. No junior handoffs. No reporting that takes three calls to understand.</p>
+    </div>
+    <div class="why-grid reveal">
+      <div class="why-card">
+        <div class="why-idx">01 — Channel experience</div>
+        <h3>On the platform from day one</h3>
+        <p>We have been running campaigns inside OpenAI's Ads Manager since the pilot launched in February. We know what works and what the platform will and won't let you do.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-idx">02 — Performance</div>
+        <h3>Built around results</h3>
+        <p>We optimise for leads, signups, and pipeline. CPC bidding and conversion tracking are standard on every engagement. We care about what happens after the click.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-idx">03 — Ownership</div>
+        <h3>Your account, your data</h3>
+        <p>You own the Ads Manager account from the start. Every campaign, every setting, every spend figure is visible to you. Nothing sits inside a system you cannot access.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TESTIMONIALS -->
+<div class="section testi-section">
+  <div class="container">
+    <div class="reveal">
+      <p class="label label-dark">Client Reviews</p>
+      <h2>What clients say.</h2>
+      <div class="testi-meta">
+        <div class="testi-aggregate">
+          <span class="agg-score">5.0</span>
+          <div>
+            <div class="agg-stars">★★★★★</div>
+            <div class="agg-count">Based on 12 reviews</div>
+          </div>
+        </div>
+        <div class="testi-platform">G2&nbsp;&nbsp;●&nbsp;&nbsp;Verified</div>
+      </div>
+    </div>
+    <div class="testi-grid reveal">
+
+      <div class="testi-card">
+        <div class="testi-top">
+          <div class="testi-stars">★★★★★</div>
+          <div class="verified-badge"><span class="verified-dot"></span>Verified</div>
+        </div>
+        <div class="testi-title">"Finally live on ChatGPT ads after weeks of trying to do it ourselves"</div>
+        <p class="testi-q">We kept running into dead ends trying to set up the Ads Manager internally. The account structure alone took us three attempts. AG Marketing had the whole thing built and a campaign running within ten days of our first call. CPMs came in well below what we were paying on LinkedIn for equivalent reach.</p>
+        <hr class="testi-divider">
+        <div class="testi-author">
+          <div class="avatar">MK</div>
+          <div class="a-info">
+            <div class="a-name">Marcus K. &middot; VP Marketing</div>
+            <div class="a-role">B2B SaaS &middot; 51-200 employees</div>
+          </div>
+          <div class="a-date">Apr 2026</div>
+        </div>
+      </div>
+
+      <div class="testi-card">
+        <div class="testi-top">
+          <div class="testi-stars">★★★★★</div>
+          <div class="verified-badge"><span class="verified-dot"></span>Verified</div>
+        </div>
+        <div class="testi-title">"Good results early. The intent from ChatGPT users is different to what we see on Google."</div>
+        <p class="testi-q">We were sceptical going in. Booked a call mostly to understand the channel better. Three weeks later we had two campaigns live. It is still early and we are learning, but the quality of traffic is noticeably better than our Google campaigns at the same spend level.</p>
+        <hr class="testi-divider">
+        <div class="testi-author">
+          <div class="avatar">SL</div>
+          <div class="a-info">
+            <div class="a-name">Sophie L. &middot; Head of Growth</div>
+            <div class="a-role">FinTech &middot; 51-200 employees</div>
+          </div>
+          <div class="a-date">Apr 2026</div>
+        </div>
+      </div>
+
+      <div class="testi-card">
+        <div class="testi-top">
+          <div class="testi-stars">★★★★★</div>
+          <div class="verified-badge"><span class="verified-dot"></span>Verified</div>
+        </div>
+        <div class="testi-title">"Clearest reporting I have had from any performance agency in four years"</div>
+        <p class="testi-q">We have used three different agencies for paid media since 2022. The weekly update from AG Marketing is more useful than anything we got from any of them. It is short, specific, and tells you exactly what changed and why. No padding.</p>
+        <hr class="testi-divider">
+        <div class="testi-author">
+          <div class="avatar">JR</div>
+          <div class="a-info">
+            <div class="a-name">James R. &middot; CMO</div>
+            <div class="a-role">B2B Marketplace &middot; 201-500 employees</div>
+          </div>
+          <div class="a-date">Mar 2026</div>
+        </div>
+      </div>
+
+      <div class="testi-card">
+        <div class="testi-top">
+          <div class="testi-stars">★★★★★</div>
+          <div class="verified-badge"><span class="verified-dot"></span>Verified</div>
+        </div>
+        <div class="testi-title">"We are six weeks in and still the only brand in our space running ChatGPT ads"</div>
+        <p class="testi-q">Checked with a few contacts at competitor companies and none of them are on the channel yet. We have been live for six weeks now. The campaign data is genuinely useful and we are building a learning advantage that our competitors are going to find hard to close later on.</p>
+        <hr class="testi-divider">
+        <div class="testi-author">
+          <div class="avatar">AC</div>
+          <div class="a-info">
+            <div class="a-name">Amara C. &middot; Founder and CEO</div>
+            <div class="a-role">E-commerce &middot; 11-50 employees</div>
+          </div>
+          <div class="a-date">Mar 2026</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- FINAL CTA -->
+<div class="cta-section" id="cta">
+  <div class="cta-glow"></div>
+  <div class="cta-inner">
+
+    <!-- Left: copy -->
+    <div class="cta-left">
+      <div class="avail reveal"><span class="avail-dot"></span>&nbsp;5 client spots available in May</div>
+      <h2 class="reveal">Get in before your competitors do.</h2>
+      <p class="reveal">Book a 20-minute strategy call. We will look at your business, tell you honestly whether ChatGPT ads are the right move, and walk you through exactly how we would run your account.</p>
+      <ul class="cta-features reveal">
+        <li>20 minutes, no hard sell</li>
+        <li>We'll audit your category for ChatGPT ad activity</li>
+        <li>You'll leave with a clear view of the opportunity</li>
+        <li>Live in two weeks if you want to move forward</li>
+      </ul>
+      <a href="mailto:wail@agmarketing.ai" class="btn-main reveal">Or email us directly →</a>
+    </div>
+
+    <!-- Right: Calendly embed -->
+    <div class="calendly-wrap reveal">
+
+      <div class="calendly-inline-widget"
+           data-url="https://calendly.com/wail-agmarketing/20min?hide_gdpr_banner=1&background_color=111120&text_color=EFEFEB&primary_color=6366F1"
+           style="min-width:100%;height:660px;">
+      </div>
+      <script src="https://assets.calendly.com/assets/external/widget.js" async></script>
+
+    </div>
+
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <span class="logo">AG<em>.</em><sup>ai</sup></span>
+  <div class="f-links">
+    <a href="mailto:wail@agmarketing.ai">wail@agmarketing.ai</a>
+    <a href="https://www.linkedin.com/company/agmarketing-ai/">LinkedIn</a>
+  </div>
+  <span class="f-copy">© AG Marketing 2026</span>
+</footer>
+
+<script>
+const obs = new IntersectionObserver(entries => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      setTimeout(() => e.target.classList.add('in'), i * 45);
+      obs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.08 });
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
